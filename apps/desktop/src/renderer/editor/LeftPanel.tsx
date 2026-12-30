@@ -116,7 +116,12 @@ function FootageTab() {
             </div>
           );
         })}
-        {filtered.length === 0 && (
+        {filtered.length === 0 && assets.length > 0 && (
+          <p role="status" className="col-span-2 text-center text-xs text-neutral-600 py-10">
+            No clips match your search.
+          </p>
+        )}
+        {assets.length === 0 && (
           <div className="col-span-2 text-center text-xs text-neutral-600 py-10">
             <p className="mb-3">No footage yet.</p>
             <button className="btn-outline mx-auto" onClick={() => void importMedia()}>
